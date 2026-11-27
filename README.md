@@ -155,7 +155,12 @@ Leave **Add a UTF-8 BOM** ticked (the default). Without it, Excel on Windows ass
 
 Source, issues and releases are on GitHub (https://github.com/dbltoe/email-address-exporter). Questions and problem reports go to the Zen Cart forum support thread (https://www.zen-cart.com/showthread.php/231172-Email-Address-Exporter), which is also linked from the plugin's Plugin Manager panel.
 
-This plugin is free, and so is the cart it runs on. If it saves you some work, please consider supporting the Zen Cart project: https://docs.zen-cart.com/user/about_us/donate/
+## Donations
+
+This plugin is free. If it has saved you time or money, a donation is always welcome.
+
+- Donate to JEANDRET, who maintains this plugin: https://myzencartzone.com/index.php?main_page=page&id=215
+- Donate to Zen Cart, the free, open-source software this plugin runs on: https://www.zen-cart.com/donate
 
 ## Changelog
 
