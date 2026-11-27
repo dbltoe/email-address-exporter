@@ -149,7 +149,7 @@ final class ReadmeAndManifestTest extends TestCase
 
         self::assertStringContainsString('GNU General Public License, version 2', $readme);
         self::assertStringContainsString('https://www.gnu.org/licenses/old-licenses/gpl-2.0.html', $readme);
-        self::assertStringContainsString('Copyright © 2026 My Zen Cart Host (dbltoe).', $readme);
+        self::assertStringContainsString('Copyright © 2026 myZenCartZone.com (dbltoe).', $readme);
         self::assertStringContainsString(
             'a superuser can open this guide from the **ReadMe** button in Plugin Manager',
             $readme

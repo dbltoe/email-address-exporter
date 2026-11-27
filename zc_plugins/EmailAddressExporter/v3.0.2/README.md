@@ -168,4 +168,4 @@ See `CHANGELOG.md`. Version 3.0.2 replaces readme.html with this guide, opened f
 
 ## License
 
-Email Address Exporter is free software under the GNU General Public License, version 2 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html); the full text is in `LICENSE`. Copyright © 2026 My Zen Cart Host (dbltoe).
+Email Address Exporter is free software under the GNU General Public License, version 2 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html); the full text is in `LICENSE`. Copyright © 2026 myZenCartZone.com (dbltoe).
