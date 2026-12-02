@@ -10,7 +10,7 @@
  * what makes them fast enough to run on every edit. The helper file guards itself
  * with IS_ADMIN_FLAG, so that has to be defined before it is required.
  *
- * @copyright Portions Copyright 2026 My Zen Cart Host (dbltoe)
+ * @copyright Portions Copyright 2026 myZenCartZone.com (dbltoe)
  * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  */
 

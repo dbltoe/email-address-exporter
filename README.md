@@ -1,6 +1,6 @@
 # Email Address Exporter
 
-Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)
+Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 Exports customer email addresses and contact details from your Zen Cart store to a file you can import into a mailing tool, spreadsheet, or address book.
 

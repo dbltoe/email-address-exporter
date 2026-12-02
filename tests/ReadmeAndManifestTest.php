@@ -15,7 +15,7 @@
  * No database and no cart bootstrap. The manifest tests each run in their own process,
  * because each needs its own zen_is_superuser().
  *
- * @copyright Portions Copyright 2026 My Zen Cart Host (dbltoe)
+ * @copyright Portions Copyright 2026 myZenCartZone.com (dbltoe)
  * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  */
 
@@ -130,7 +130,7 @@ final class ReadmeAndManifestTest extends TestCase
         self::assertSame('# Email Address Exporter', $lines[0]);
         self::assertSame('', $lines[1]);
         self::assertSame(
-            'Version ' . $version . ' · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)',
+            'Version ' . $version . ' · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)',
             $lines[2]
         );
     }
@@ -298,7 +298,7 @@ final class ReadmeAndManifestTest extends TestCase
         $desc = $manifest['pluginDescription'];
 
         self::assertSame(basename(self::pluginDir()), $manifest['pluginVersion']);
-        self::assertSame('My Zen Cart Host (dbltoe)', $manifest['pluginAuthor']);
+        self::assertSame('myZenCartZone.com (dbltoe)', $manifest['pluginAuthor']);
         self::assertStringContainsString(
             '<a href="index.php?cmd=email_address_exporter_readme" target="_blank" rel="noopener noreferrer"',
             $desc

@@ -3,13 +3,13 @@
  * @package Email Address Exporter
  * @subpackage plugins
  * @copyright Copyright 2003-2026 Zen Cart Development Team
- * @copyright Portions Copyright 2026 My Zen Cart Host (dbltoe)
+ * @copyright Portions Copyright 2026 myZenCartZone.com (dbltoe)
  *
  * @author DrByte - original author
  * @author Swifty8078
  * @author Ooba_Scott
  * @author That Software Guy (swguy)
- * @author My Zen Cart Host (dbltoe) - v3.0.0
+ * @author myZenCartZone.com (dbltoe) - v3.0.0
  * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  */
 // -----
@@ -113,7 +113,7 @@ return [
         . $eaeReleasesLink,
     // Shown as the Author in Plugin Manager, and stored in
     // plugin_control.author / plugin_control_versions.author (varchar(64)).
-    'pluginAuthor' => 'My Zen Cart Host (dbltoe)',
+    'pluginAuthor' => 'myZenCartZone.com (dbltoe)',
     // Stored as plugin_control.zc_contrib_id and sent to zen-cart.com to check for newer
     // releases; it must match the id in $eaeDownloadUrl above.
     'pluginId' => 6,
