@@ -4,13 +4,15 @@ All notable changes to the Email Address Exporter plugin.
 
 ## v3.0.2
 
-Released 2026-11-11.
+Released 2026-12-02.
 
 - **readme.html is replaced by README.md.** The ReadMe button in Plugin
   Manager opens it inside the admin, for superusers only, in its own window
   (`index.php?cmd=email_address_exporter_readme`); it is no longer a public
   file under `zc_plugins/`. The same README.md is at the root of the download.
 - Nothing changes on the export page or in the files it produces.
+- The guide has a Donations section.
+- The author is listed as myZenCartZone.com (dbltoe).
 
 Upgrading: uninstall the earlier release in Admin > Modules > Plugin Manager,
 then install v3.0.2. No data is affected; this plugin stores nothing of its
