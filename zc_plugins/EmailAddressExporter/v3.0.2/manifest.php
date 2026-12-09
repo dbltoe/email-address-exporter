@@ -118,7 +118,7 @@ return [
     // releases; it must match the id in $eaeDownloadUrl above.
     'pluginId' => 6,
     // Recorded as metadata by the Plugin Manager; it does not gate installation.
-    'zcVersions' => ['v158', 'v200', 'v201', 'v210', 'v220', 'v221', 'v222', 'v230', 'v300'],
+    'zcVersions' => ['v1.5.8', 'v2.0.0', 'v2.0.1', 'v2.1.0', 'v2.2.0', 'v2.2.1', 'v2.2.2', 'v2.3.0', 'v3.0.0'],
     // Not read by any supported cart version; see the note above $eaeReleasesUrl.
     'changelog' => ($eaeReleasesUrl !== '') ? $eaeReleasesUrl : 'CHANGELOG.md',
     'github_repo' => $eaeGithubUrl,
