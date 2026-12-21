@@ -2,7 +2,7 @@
 
 Zen Cart admin tool for exporting customer email addresses and contact details.
 
-- **Version:** v3.0.2
+- **Version:** v3.0.3
 - **Zen Cart:** v1.5.8 through v3.0.0 (one codebase)
 - **PHP:** 7.4 through 8.5
 - **License:** GNU General Public License, version 2
@@ -11,10 +11,10 @@ Zen Cart admin tool for exporting customer email addresses and contact details.
 
 Full documentation ships with the plugin:
 
-- `v3.0.2/README.md` — the usage guide. Once the plugin is installed, a
+- `v3.0.3/README.md` — the usage guide. Once the plugin is installed, a
   superuser can open it from the **ReadMe** button in Plugin Manager. The same
   file is at the root of the download.
-- `v3.0.2/CHANGELOG.md` — what changed in each version.
+- `v3.0.3/CHANGELOG.md` — what changed in each version.
 
 ## Install
 
@@ -27,7 +27,7 @@ Upload the `zc_plugins/` folder from the download into your store's root,
 with:
 
 ```
-<your store root>/zc_plugins/EmailAddressExporter/v3.0.2/manifest.php
+<your store root>/zc_plugins/EmailAddressExporter/v3.0.3/manifest.php
 ```
 
 Then install it from **Modules > Plugin Manager**. The page appears under

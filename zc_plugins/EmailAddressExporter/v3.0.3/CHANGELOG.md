@@ -2,11 +2,13 @@
 
 All notable changes to the Email Address Exporter plugin.
 
-## Unreleased
+## v3.0.3
 
-Corrections from pull request #1, not yet in a release. The
-version directory and `pluginVersion` are left at `v3.0.2` until the next
-release.
+Released 2026-12-20.
+
+Corrections from pull request #1.
+
+Tested on Zen Cart 2.0.2, 2.1.1 and 2.2.3, which are now in the manifest's list of supported versions.
 
 ### Fixed
 
@@ -58,13 +60,11 @@ release.
 
 ### Security
 
-- No change in behaviour, but a caution added to `zcEAE_decode_input()`. It
-  deliberately reverses `AdminRequestSanitizer`, which is the correct fix for
-  the `&` bug, and every current caller re-displays the result inside a
-  double-quoted attribute where `zen_output_string()`'s quote escaping is
-  sufficient. That escaping is `strtr($string, ['"' => '&quot;'])` and nothing
-  more &mdash; it does not touch `<` or `>` &mdash; so the safety depends on the
-  attribute context and does not survive being echoed anywhere else.
+- No change in behavior. A caution was added in the code beside `zcEAE_decode_input()`: its result is safe where the plugin uses it today and must be escaped again before it is used anywhere else.
+
+Upgrading: uninstall the earlier release in Admin > Modules > Plugin Manager,
+then install v3.0.3. No data is affected; this plugin stores nothing of its
+own.
 
 ## v3.0.2
 

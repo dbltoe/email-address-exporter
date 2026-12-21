@@ -1,6 +1,6 @@
 # Email Address Exporter
 
-Version 3.0.2 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
+Version 3.0.3 · Zen Cart 1.5.8 through 3.0.0 · PHP 7.4 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 Exports customer email addresses and contact details from your Zen Cart store to a file you can import into a mailing tool, spreadsheet, or address book.
 
@@ -31,7 +31,7 @@ Source and releases are on GitHub: https://github.com/dbltoe/email-address-expor
 ## Installing
 
 1. Back up your store's database and files, as with any change.
-2. This download's own root contains a `zc_plugins/` folder, with this plugin's files inside it at `zc_plugins/EmailAddressExporter/v3.0.2/`. Upload that entire `zc_plugins/` folder into **your store's root** (the folder that also holds `YOUR_ADMIN`, `includes/`, `email/` and `logs/`), **merging** it into the `zc_plugins/` folder already there.
+2. This download's own root contains a `zc_plugins/` folder, with this plugin's files inside it at `zc_plugins/EmailAddressExporter/v3.0.3/`. Upload that entire `zc_plugins/` folder into **your store's root** (the folder that also holds `YOUR_ADMIN`, `includes/`, `email/` and `logs/`), **merging** it into the `zc_plugins/` folder already there.
 3. In admin, go to **Modules > Plugin Manager**.
 4. Find *Export Email Addresses* and click **Install**.
 5. The new page appears at **Tools > Export Email Addresses**.
@@ -40,7 +40,7 @@ Source and releases are on GitHub: https://github.com/dbltoe/email-address-expor
 **How to confirm it landed correctly:** your store's `zc_plugins/` directory should now contain an `EmailAddressExporter` folder alongside whatever other plugins you already have, so that this file exists:
 
 ```
-<your store root>/zc_plugins/EmailAddressExporter/v3.0.2/manifest.php
+<your store root>/zc_plugins/EmailAddressExporter/v3.0.3/manifest.php
 ```
 
 > **The one mistake worth checking for:** if you end up with `zc_plugins/zc_plugins/`, the folder was dropped one level too deep. Move the `EmailAddressExporter` folder up one level and delete the now-empty inner `zc_plugins`. Plugin Manager will not list the plugin at all until this is right.
@@ -49,7 +49,7 @@ Nothing is installed outside that one directory. No files are copied into or edi
 
 Once it's installed, a superuser can open this guide from the **ReadMe** button in Plugin Manager.
 
-> **Already running an earlier release?** Uninstall it in Plugin Manager first, then install v3.0.2. Your data is unaffected: this plugin stores nothing of its own.
+> **Already running an earlier release?** Uninstall it in Plugin Manager first, then install v3.0.3. Your data is unaffected: this plugin stores nothing of its own.
 
 ## Using the page
 

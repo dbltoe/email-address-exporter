@@ -51,7 +51,7 @@ $eaeDownloadUrl = 'https://www.zen-cart.com/downloads.php?do=file&id=6';
 // surfaced as a "Release Notes" link in the description below, which is the only field
 // that actually reaches a store owner in the Plugin Manager panel.
 //
-$eaeReleasesUrl = 'https://github.com/dbltoe/email-address-exporter/releases/tag/v3.0.2';
+$eaeReleasesUrl = 'https://github.com/dbltoe/email-address-exporter/releases/tag/v3.0.3';
 
 // -----
 // The Zen Cart forum's support thread for this plugin.
@@ -102,7 +102,7 @@ if ($eaeReleasesUrl !== '') {
 }
 
 return [
-    'pluginVersion' => 'v3.0.2',
+    'pluginVersion' => 'v3.0.3',
     'pluginName' => 'Export Email Addresses',
     'pluginDescription' =>
         'Export customer email addresses and contact details to CSV, TXT, XML, JSON or HTML. '
@@ -118,7 +118,7 @@ return [
     // releases; it must match the id in $eaeDownloadUrl above.
     'pluginId' => 6,
     // Recorded as metadata by the Plugin Manager; it does not gate installation.
-    'zcVersions' => ['v1.5.8', 'v2.0.0', 'v2.0.1', 'v2.1.0', 'v2.2.0', 'v2.2.1', 'v2.2.2', 'v2.3.0', 'v3.0.0'],
+    'zcVersions' => ['v1.5.8', 'v2.0.0', 'v2.0.1', 'v2.0.2', 'v2.1.0', 'v2.1.1', 'v2.2.0', 'v2.2.1', 'v2.2.2', 'v2.2.3', 'v2.3.0', 'v3.0.0'],
     // Not read by any supported cart version; see the note above $eaeReleasesUrl.
     'changelog' => ($eaeReleasesUrl !== '') ? $eaeReleasesUrl : 'CHANGELOG.md',
     'github_repo' => $eaeGithubUrl,
