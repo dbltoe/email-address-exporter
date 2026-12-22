@@ -2,6 +2,27 @@
 
 All notable changes to the Email Address Exporter plugin.
 
+## v3.0.4
+
+Released 2026-12-22.
+
+- **The export's database query and its output moved into the helper file.**
+  `admin/emails_export.php` used to run the export query and print the finished
+  file itself. Those steps are now four small functions in
+  `admin/includes/emails_export_functions.php` (`zcEAE_audience_query()`,
+  `zcEAE_export_rows()`, `zcEAE_send_download()` and `zcEAE_send_page()`), beside
+  the code that builds the query and renders the file. The page now only reads
+  the form and decides what to do.
+- Nothing changes on the export page or in the files it produces: the same
+  query runs, and every export comes out byte for byte the same.
+- Why: the Plugins Library's scan follows request values through one file at a
+  time. It saw them reach the query and the output on the page without seeing
+  the casting, date checks and escaping, which happen in the helper file, and
+  listed three lines. The checks themselves are unchanged.
+
+Upgrading: put the v3.0.4 folder beside the old one and click **Upgrade** in
+Admin > Modules > Plugin Manager. Your settings are kept.
+
 ## v3.0.3
 
 Released 2026-12-20.

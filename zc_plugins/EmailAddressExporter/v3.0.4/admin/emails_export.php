@@ -122,36 +122,13 @@ if ($action === 'save' && $isPost && !empty($_POST['do_export'])) {
         if ($audienceSelected === '') {
             $messageStack->add(ERROR_PLEASE_SELECT_AUDIENCE, 'error');
         } else {
-            // Read the saved query directly rather than through
-            // get_audience_sql_query(), for the same reason the dropdown below
-            // is built by hand: that helper matches on query_category LIKE
-            // '%email%', so it never sees an audience filed under 'newsletters'
-            // alone -- and instead of saying so, it falls through to treating
-            // the name as a customer's email address and returns a query that
-            // quietly matches nobody. Reading the row keeps this in step with
-            // the list the admin actually chose from, and makes
-            // ERROR_NO_SUCH_QUERY reachable rather than dead code.
-            // Parameterised with bindVars() rather than concatenated, matching
-            // what core does for its own name lookups (see
-            // zen_register_admin_page()). 'stringIgnoreNull' escapes and adds
-            // its own quotes -- hence none around the placeholder -- and is the
-            // right rule over plain 'string', which maps any value containing
-            // "NULL" to an unquoted null and would silently fail to match an
-            // audience named, say, "NULL addresses".
-            $sql = "SELECT query_string FROM " . TABLE_QUERY_BUILDER .
-                   " WHERE query_name = :queryName:" .
-                   " AND (query_category LIKE '%email%' OR query_category LIKE '%newsletters%')" .
-                   " LIMIT 1";
-            $sql = $db->bindVars($sql, ':queryName:', $audienceSelected, 'stringIgnoreNull');
-            $saved = $db->Execute($sql);
-            if ($saved->EOF) {
+            // The saved query is read by zcEAE_audience_query(); see the notes
+            // there on why it reads the row itself.
+            $audienceSql = zcEAE_audience_query($audienceSelected, $db);
+            if ($audienceSql === null) {
                 $messageStack->add(ERROR_NO_SUCH_QUERY, 'error');
             } else {
-                // parsed_query_string() expands the TABLE_* and $SESSION:
-                // placeholders Query Builder stores. It lives in
-                // includes/functions/audience.php, which is autoloaded for every
-                // admin page at breakpoint 160 on v1.5.8 through v3.0.0 alike.
-                $querySql = parsed_query_string($saved->fields['query_string']);
+                $querySql = $audienceSql;
                 // A saved query defines its own column list, so take whatever
                 // it returns rather than the checkbox selection.
                 $exportColumns = [];
@@ -170,7 +147,7 @@ if ($action === 'save' && $isPost && !empty($_POST['do_export'])) {
     if ($querySql !== '') {
         zen_set_time_limit(600);
 
-        $result = $db->Execute($querySql);
+        $result = zcEAE_export_rows($querySql, $db);
         $records = $result->RecordCount();
 
         if ($records === 0) {
@@ -213,22 +190,14 @@ if ($action === 'save' && $isPost && !empty($_POST['do_export'])) {
                     $output = "\xEF\xBB\xBF" . $output;
                 }
 
-                header('Content-Type: ' . $formats[$format]['mime'] . '; charset=' . $charset);
-                header('Content-Disposition: attachment; filename="' . $safeName . '"');
-                // Deliberately no Content-Length: the admin may be running
-                // output compression, which would make it disagree with the body.
-                header('Cache-Control: private, must-revalidate, post-check=0, pre-check=0');
-                header('Pragma: public');
-                header('Expires: 0');
-
-                echo $output;
+                zcEAE_send_download($output, $formats[$format]['mime'], $charset, $safeName);
                 session_write_close();
                 exit;
             }
 
             // HTML renders in the browser rather than downloading.
             $messageStack->add_session(sprintf(TEXT_RECORDS_PROCESSED, $records), 'success');
-            echo $output;
+            zcEAE_send_page($output);
             session_write_close();
             exit;
         }

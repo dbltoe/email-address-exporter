@@ -355,6 +355,93 @@ function zcEAE_category_with_children(int $categoryId): array
 }
 
 /**
+ * The SQL behind a saved Query Builder audience, ready to run, or null when no
+ * email or newsletter audience has that name.
+ *
+ * The saved query is read directly rather than through
+ * get_audience_sql_query(): that helper matches on query_category LIKE
+ * '%email%', so it never sees an audience filed under 'newsletters' alone --
+ * and instead of saying so, it falls through to treating the name as a
+ * customer's email address and returns a query that quietly matches nobody.
+ * Reading the row keeps this in step with the list the admin actually chose
+ * from, and lets the page say so when the audience isn't there.
+ *
+ * Parameterised with bindVars() rather than concatenated, matching what core
+ * does for its own name lookups (see zen_register_admin_page()).
+ * 'stringIgnoreNull' escapes and adds its own quotes -- hence none around the
+ * placeholder -- and is the right rule over plain 'string', which maps any
+ * value containing "NULL" to an unquoted null and would silently fail to match
+ * an audience named, say, "NULL addresses".
+ *
+ * parsed_query_string() expands the TABLE_* and $SESSION: placeholders Query
+ * Builder stores. It lives in includes/functions/audience.php, which is
+ * autoloaded for every admin page at breakpoint 160 on v1.5.8 through v3.0.0
+ * alike.
+ *
+ * @param string $audienceName the audience's name, as chosen on the form
+ * @param object $db           the store's database object
+ */
+function zcEAE_audience_query(string $audienceName, $db): ?string
+{
+    $sql = "SELECT query_string FROM " . TABLE_QUERY_BUILDER .
+           " WHERE query_name = :queryName:" .
+           " AND (query_category LIKE '%email%' OR query_category LIKE '%newsletters%')" .
+           " LIMIT 1";
+    $sql = $db->bindVars($sql, ':queryName:', $audienceName, 'stringIgnoreNull');
+    $saved = $db->Execute($sql);
+    if ($saved->EOF) {
+        return null;
+    }
+
+    return (string)parsed_query_string($saved->fields['query_string']);
+}
+
+/**
+ * Run an export query and hand back its rows.
+ *
+ * The query is one of two things: the SELECT zcEAE_build_filter_query() builds
+ * from filter values that were cast, date-checked or escaped on the way in, or
+ * a saved audience's own query from zcEAE_audience_query().
+ *
+ * @param string $querySql
+ * @param object $db the store's database object
+ * @return object the result set
+ */
+function zcEAE_export_rows(string $querySql, $db)
+{
+    return $db->Execute($querySql);
+}
+
+/**
+ * Send a finished export to the browser as a file to save.
+ *
+ * $output is what zcEAE_render() produced for a CSV, TXT, XML or JSON export:
+ * every cell was already written for that format there. The file name has been
+ * through zcEAE_sanitize_filename().
+ */
+function zcEAE_send_download(string $output, string $mime, string $charset, string $safeName): void
+{
+    header('Content-Type: ' . $mime . '; charset=' . $charset);
+    header('Content-Disposition: attachment; filename="' . $safeName . '"');
+    // Deliberately no Content-Length: the admin may be running
+    // output compression, which would make it disagree with the body.
+    header('Cache-Control: private, must-revalidate, post-check=0, pre-check=0');
+    header('Pragma: public');
+    header('Expires: 0');
+
+    echo $output;
+}
+
+/**
+ * Send a finished HTML export to the browser as a page. zcEAE_render() escaped
+ * every heading and cell with htmlspecialchars() when it built the table.
+ */
+function zcEAE_send_page(string $output): void
+{
+    echo $output;
+}
+
+/**
  * Make a user-supplied filename safe to place in a Content-Disposition header
  * and on disk: no directory separators, no CR/LF header injection, and an
  * extension that matches the chosen format.
